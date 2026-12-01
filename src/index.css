@@ -1424,3 +1424,25 @@ input, select, textarea {
     font-size: 1.65rem;
   }
 }
+
+
+.brand-image {
+  display: block;
+  width: clamp(112px, 11vw, 150px);
+  height: auto;
+  object-fit: contain;
+}
+
+.footer-brand-mark {
+  display: flex;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.footer-brand-image {
+  display: block;
+  width: 150px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}

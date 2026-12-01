@@ -1,5 +1,6 @@
 import React from 'react';
-import { Store, Heart } from 'lucide-react';
+import footerLogo from '../assets/footer-logo.png';
+import { Heart } from 'lucide-react';
 
 export default function Footer() {
   return (
@@ -7,11 +8,8 @@ export default function Footer() {
       <div className="container">
         <div className="footer-grid">
           <div className="footer-brand">
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '14px' }}>
-              <div className="brand-badge">
-                <Store size={22} />
-              </div>
-              <h3 style={{ margin: 0 }}>T-Mart<span style={{ color: 'var(--primary)' }}>.</span></h3>
+            <div className="footer-brand-mark">
+              <img src={footerLogo} alt="Telth Mart" className="footer-brand-image" />
             </div>
             <p>
               Your local neighbourhood grocery store reinvented for fast modern living. Sourced responsibly, packaged eco-consciously, delivered fresh.

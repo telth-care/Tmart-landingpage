@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { ShoppingBag, Search, Store, Menu, X } from 'lucide-react';
+import footerLogo from '../assets/footer-logo.png';
+import { ShoppingBag, Search, Menu, X } from 'lucide-react';
 
 export default function Navbar({
   cartCount,
@@ -19,11 +20,8 @@ export default function Navbar({
 
       <nav className="navbar">
         <div className="container nav-wrapper">
-          <a href="#" className="brand-logo">
-            <div className="brand-badge">
-              <Store size={22} />
-            </div>
-            <span>T-Mart<span className="brand-tag">.</span></span>
+          <a href="#" className="brand-logo" aria-label="Telth Mart home">
+            <img src={footerLogo} alt="Telth Mart" className="brand-image" />
           </a>
 
           <div className="search-box">
