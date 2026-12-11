@@ -1,200 +1,197 @@
-import React, { useState, useEffect, useMemo } from 'react';
-import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import Features from './components/Features';
-import CategoryFilter from './components/CategoryFilter';
-import ProductCard from './components/ProductCard';
-import ProductModal from './components/ProductModal';
-import CartDrawer from './components/CartDrawer';
-import DealsBanner from './components/DealsBanner';
-import Testimonials from './components/Testimonials';
-import StoreLocator from './components/StoreLocator';
-import Footer from './components/Footer';
-import { CATEGORIES, PRODUCTS } from './data/products';
-import { CheckCircle2 } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowRight, Check, Leaf, Menu, ShieldCheck, X } from 'lucide-react';
+import './App.css';
+
+import logo from './assets/footer-logo.png';
+import careLogo from './assets/telth logo.png';
+import natlifeLogo from './assets/Natlife logo.png';
+import heroImage from './assets/devices.gif';
+import dashboardImage from './assets/Telth Mart Health Dashboard.png';
+import dashboardBackground from './assets/Personalized dashboard.png';
+import familyImage from './assets/one family section image.png';
+import natlifeProducts from './assets/natlife products.gif';
+import natlifeSectionArt from './assets/natlife section.png';
+import mobileImage from './assets/mobile t mart images.png';
+import shopperImage from './assets/Customer image.png';
+import sellerImage from './assets/Seller image.png';
+import natlifeCategory from './assets/natlife products.gif';
+import fashionCategory from './assets/wearables.gif';
+import electronicsCategory from './assets/accesories.gif';
+import wellnessCategory from './assets/fitness.gif';
+import pharmacyCategory from './assets/medicines.gif';
+import homeCategory from './assets/clothes.gif';
+import smartHomeCategory from './assets/electronics.gif';
+import careCategory from './assets/skincare.gif';
+import familyCategory from './assets/babycare.gif';
+
+const links = [
+  ['All Departments', '#departments'], ['Popular Picks', '#picks'], ['AI Shopping', '#dashboard'],
+  ['Family Circle', '#family'], ['NatLife Organic', '#natlife'], ['For Sellers', '#audience'],
+  ['Mobile Apps', '#mobile'], ['Privacy', '#privacy'],
+];
+
+const departments = [
+  { title: 'Organic & Grocery', image: natlifeCategory },
+  { title: 'Fashion & Lifestyle', image: fashionCategory },
+  { title: 'Electronics & Gadgets', image: electronicsCategory },
+  { title: 'Health & Wellness', image: wellnessCategory },
+  { title: 'ePharmacy', image: pharmacyCategory },
+  { title: 'Home & Living', image: homeCategory },
+  { title: 'Smart Housing', image: smartHomeCategory },
+  { title: 'Personal Care', image: careCategory },
+  { title: 'Family & Kids', image: familyCategory },
+];
+
+const privacyItems = [
+  ['Opt-in Only', 'Nothing sensitive is connected unless you actively choose it.'],
+  ['Family Boundaries', 'Every family member keeps independent permissions and control.'],
+  ['Minimal Sharing', 'Use only the information needed for the experience you request.'],
+  ['No Medical-data Sales', 'Your medical data is not a product and will not be sold.'],
+];
+
+const questions = [
+  ['How does Telth Mart personalize my experience?', 'Personalize your marketplace around your interests, family needs and lifestyle preferences. Any health related connection is optional and requires your consent.'],
+  ['Is Telth Mart secure and private?', 'You stay in control of your experience. Sensitive information is opt-in, and each family member can manage their own permissions.'],
+  ['How do I shop on Telth Mart?', 'Explore departments and product collections, then continue to the Telth Mart marketplace to shop.'],
+  ['Can sellers and brands join Telth Mart?', 'Yes. Sellers and brands can use the seller enquiry link to learn more about joining the marketplace.'],
+];
+
+function SectionTitle({ eyebrow, title, detail, light = false }) {
+  return <div className={`section-title${light ? ' section-title-light' : ''}`}>
+    <span className="eyebrow">{eyebrow}</span><h2>{title}</h2>{detail && <p>{detail}</p>}
+  </div>;
+}
 
 export default function App() {
-  const [selectedCategory, setSelectedCategory] = useState('all');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [cartItems, setCartItems] = useState(() => {
-    try {
-      const saved = localStorage.getItem('tmart_cart');
-      return saved ? JSON.parse(saved) : [];
-    } catch {
-      return [];
-    }
-  });
-  const [isCartOpen, setIsCartOpen] = useState(false);
-  const [activeModalProduct, setActiveModalProduct] = useState(null);
-  const [toastMessage, setToastMessage] = useState(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [openQuestion, setOpenQuestion] = useState(-1);
+  const [email, setEmail] = useState('');
+  const [subscribed, setSubscribed] = useState(false);
+  const dashboardRef = useRef(null);
 
-  // Persist cart to local storage
   useEffect(() => {
-    try {
-      localStorage.setItem('tmart_cart', JSON.stringify(cartItems));
-    } catch (e) {
-      console.error('Failed to save cart to localStorage', e);
-    }
-  }, [cartItems]);
-
-  const showToast = (msg) => {
-    setToastMessage(msg);
-    setTimeout(() => {
-      setToastMessage(null);
-    }, 3200);
-  };
-
-  const handleAddToCart = (product) => {
-    setCartItems((prev) => {
-      const existing = prev.find((item) => item.id === product.id);
-      if (existing) {
-        return prev.map((item) =>
-          item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item
-        );
+    const section = dashboardRef.current;
+    if (!section || !('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        section.classList.add('dashboard-visible');
+        observer.unobserve(section);
       }
-      return [...prev, { ...product, quantity: 1 }];
-    });
-    showToast(`Added ${product.name} to cart!`);
-  };
+    }, { threshold: 0.12 });
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
 
-  const handleUpdateQty = (productId, newQty) => {
-    if (newQty <= 0) {
-      handleRemoveItem(productId);
-      return;
-    }
-    setCartItems((prev) =>
-      prev.map((item) => (item.id === productId ? { ...item, quantity: newQty } : item))
-    );
-  };
-
-  const handleRemoveItem = (productId) => {
-    setCartItems((prev) => prev.filter((item) => item.id !== productId));
-  };
-
-  const handleCheckout = () => {
-    const totalCount = cartItems.reduce((acc, i) => acc + i.quantity, 0);
-    setCartItems([]);
-    setIsCartOpen(false);
-    showToast(`🎉 Order placed successfully for ${totalCount} items!`);
-  };
-
-  const handleApplyPromo = (code) => {
-    showToast(`Promo code "${code}" applied: 20% discount activated!`);
-    setIsCartOpen(true);
-  };
-
-  // Filter products by category and search query
-  const filteredProducts = useMemo(() => {
-    return PRODUCTS.filter((product) => {
-      const matchesCategory =
-        selectedCategory === 'all' || product.category === selectedCategory;
-
-      const q = searchQuery.toLowerCase().trim();
-      const matchesSearch =
-        !q ||
-        product.name.toLowerCase().includes(q) ||
-        product.description.toLowerCase().includes(q) ||
-        product.origin.toLowerCase().includes(q);
-
-      return matchesCategory && matchesSearch;
-    });
-  }, [selectedCategory, searchQuery]);
-
-  const totalCartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
-
-  return (
-    <div className="app">
-      <Navbar
-        cartCount={totalCartCount}
-        onOpenCart={() => setIsCartOpen(true)}
-        searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
-      />
-
-      <main>
-        <Hero />
-        <Features />
-
-        <section id="products" className="container" style={{ paddingTop: '24px', paddingBottom: '48px' }}>
-          <div className="section-header">
-            <div>
-              <h2>Fresh Market Catalog</h2>
-              <p>
-                {filteredProducts.length} items available • Showing{' '}
-                {selectedCategory === 'all' ? 'All Categories' : selectedCategory}
-              </p>
-            </div>
-          </div>
-
-          <CategoryFilter
-            categories={CATEGORIES}
-            selectedCategory={selectedCategory}
-            onSelectCategory={setSelectedCategory}
-            totalItems={PRODUCTS.length}
-          />
-
-          {filteredProducts.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '60px 20px', background: '#fff', borderRadius: '16px', border: '1px solid var(--border)' }}>
-              <p style={{ fontSize: '1.2rem', fontWeight: 700, color: 'var(--text-main)' }}>
-                No products found matching "{searchQuery}"
-              </p>
-              <p style={{ color: 'var(--text-muted)', marginTop: '8px' }}>
-                Try searching for apples, bread, avocados, or clear your filters.
-              </p>
-              <button
-                className="btn-secondary"
-                style={{ marginTop: '16px' }}
-                onClick={() => {
-                  setSelectedCategory('all');
-                  setSearchQuery('');
-                }}
-              >
-                Reset Filters
-              </button>
-            </div>
-          ) : (
-            <div className="products-grid">
-              {filteredProducts.map((product) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                  onAddToCart={handleAddToCart}
-                  onQuickView={setActiveModalProduct}
-                />
-              ))}
-            </div>
-          )}
-
-          <DealsBanner onApplyCode={handleApplyPromo} />
-        </section>
-
-        <Testimonials />
-        <StoreLocator />
-      </main>
-
-      <Footer />
-
-      <CartDrawer
-        isOpen={isCartOpen}
-        onClose={() => setIsCartOpen(false)}
-        items={cartItems}
-        onUpdateQty={handleUpdateQty}
-        onRemoveItem={handleRemoveItem}
-        onCheckout={handleCheckout}
-      />
-
-      <ProductModal
-        product={activeModalProduct}
-        onClose={() => setActiveModalProduct(null)}
-        onAddToCart={handleAddToCart}
-      />
-
-      {toastMessage && (
-        <div className="toast-notice">
-          <CheckCircle2 size={18} color="#34d399" />
-          <span>{toastMessage}</span>
-        </div>
-      )}
+  return <div className="site-shell">
+    <div className="announcement" aria-label="One marketplace · Your health · Your family · Your entire life">
+      <span className="sr-only">ONE MARKETPLACE · YOUR HEALTH · YOUR FAMILY · YOUR ENTIRE LIFE</span>
+      <div className="announcement-track" aria-hidden="true">
+        <span>ONE MARKETPLACE · YOUR HEALTH · YOUR FAMILY · YOUR ENTIRE LIFE</span>
+      </div>
     </div>
-  );
+    <header className="site-header">
+      <div className="header-main wrap">
+        <a href="#top" className="logo-link" aria-label="Telth Mart home"><img src={logo} alt="Telth Mart" /></a>
+        <div className="header-actions">
+          <a className="button button-green" href="#natlife"><Leaf size={17} /> Explore NatLife Products</a>
+          <a className="button button-outline sign-in" href="https://shop.telthmart.com/">Sign In</a>
+          <button className="menu-toggle" aria-label={menuOpen ? 'Close menu' : 'Open menu'} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
+        </div>
+      </div>
+      <nav className={`main-nav wrap${menuOpen ? ' is-open' : ''}`} aria-label="Main navigation">
+        {links.map(([label, href]) => <a key={label} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}
+      </nav>
+    </header>
+
+    <main id="top">
+      <section className="hero wrap" style={{ backgroundImage: `linear-gradient(90deg, rgba(29,20,16,.62), rgba(28,17,12,.48)), url("${heroImage}")` }}>
+        <div className="hero-content">
+          <h1>Telth Mart — World’s First Personalized Life-Centric Marketplace</h1>
+          <a className="button button-glass" href="#departments">Explore the Marketplace</a>
+        </div>
+      </section>
+
+      <section className="departments section wrap" id="departments">
+        <SectionTitle eyebrow="Explore the Marketplace" title={<>Everything You Need.<br />All in One Place.</>} detail="Discover everyday essentials across the categories that matter most." />
+        <div className="department-grid">
+          {departments.map(({ title, image: imageSrc }, i) => <a className="department-card" href="#picks" key={title} id={i === 0 ? 'picks' : undefined}>
+            <img src={imageSrc} alt="" loading="lazy" /><h3>{title}</h3>
+          </a>)}
+        </div>
+        <a className="button button-outline department-cta" href="https://shop.telthmart.com/">Explore Department</a>
+      </section>
+
+      <section ref={dashboardRef} className="dashboard-section section" id="dashboard" style={{ '--dashboard-art': `url("${dashboardBackground}")` }}>
+        <div className="wrap dashboard-inner">
+          <SectionTitle eyebrow="Built Around Your Life" title={<>A Personalized dashboard for your<br className="desktop-break" /> health related tracking</>} detail="One connected experience for your family, your preferences and your everyday needs." />
+          <div className="dashboard-art"><img className="dashboard-image" src={dashboardImage} alt="Telth Mart personalized health and shopping dashboard" loading="lazy" /></div>
+        </div>
+      </section>
+
+      <section className="family-section section wrap" id="family">
+        <SectionTitle eyebrow="A Marketplace for Everyone" title={<>Built for Shoppers,<br />Sellers and Brands.</>} />
+        <div className="family-layout">
+          <img className="family-image" src={familyImage} alt="A family sharing a meal together" loading="lazy" />
+          <div className="family-copy">
+            <span className="eyebrow">My Family Circle</span><h3>One Family.<br />Many Needs.<br />One Smart Experience.</h3>
+            <p>Bring the practical parts of family life into one calm, coordinated space without losing individual choice.</p>
+            <ol>{[
+              ['My Life Dashboard', 'Discover categories that reflect your interests and daily needs.'],
+              ['My Family Circle', 'Organize household shopping lists and member-specific preferences.'],
+              ['My AI Assistant', 'Explore helpful product comparisons, lists and replenishment suggestions.'],
+              ['Connected Care', 'Optionally access appropriate healthcare products and services through TELTH.'],
+            ].map(([title, copy], i) => <li key={title}><span>{String(i + 1).padStart(2, '0')}</span><div><b>{title}</b><small>{copy}</small></div></li>)}</ol>
+            <div className="family-note"><Check size={19} />Each family member’s privacy, consent and permissions are respected.</div>
+          </div>
+        </div>
+      </section>
+
+      <section className="natlife-section section wrap" id="natlife" style={{ '--natlife-art': `url("${natlifeSectionArt}")` }}>
+        <div className="natlife-leaf-orbit" aria-hidden="true"><Leaf /><Leaf /></div>
+        <div className="natlife-copy"><span className="eyebrow"><Leaf size={16} /> NatLife Organics</span><h2>Verified Organic.<br />Trusted Origins.<br />Better Living.</h2><p>Discover NatLife’s thoughtfully sourced organic products.</p><a href="https://shop.telthmart.com/" className="button button-glass">Explore NatLife Products</a></div>
+      </section>
+
+      <section className="brands-section section wrap" id="brands">
+        <SectionTitle eyebrow="Our Brands" title="Best From Us" />
+        <div className="brand-tiles"><a href="#natlife"><img src={natlifeLogo} alt="NatLife" loading="lazy" /></a><a href="#top"><img src={careLogo} alt="Telth Care" loading="lazy" /></a></div>
+      </section>
+
+      <section className="mobile-section section wrap" id="mobile">
+        <span className="mobile-stripes" aria-hidden="true" />
+        <div className="mobile-copy"><span className="eyebrow">Made for Every Day</span><h2>Telth Mart in Your<br />Pocket</h2><p>Access the marketplace wherever life takes you.</p></div>
+        <div className="mobile-device-stage"><img className="mobile-image" src={mobileImage} alt="Telth Mart mobile app preview. Coming soon." loading="lazy" /></div>
+      </section>
+
+      <section className="audience-section section wrap" id="audience">
+        <SectionTitle eyebrow="A Marketplace for Everyone" title={<>Built for Shoppers,<br />Sellers and Brands.</>} />
+        <div className="audience-grid">
+          <article className="audience-card"><img src={shopperImage} alt="Shopper browsing Telth Mart" loading="lazy" /><div><span>For Shoppers</span><h3>Life’s essentials,<br />beautifully together.</h3><p>Discover all-category shopping, curated organic options, family-focused lists and optional personalization.</p><a className="button button-glass" href="https://shop.telthmart.com/">Start Shopping</a></div></article>
+          <article className="audience-card"><img src={sellerImage} alt="Seller sharing his store" loading="lazy" /><div><span>For Sellers &amp; Manufacturers</span><h3>Your products.<br />A new audience.</h3><p>Bring your brand to the proposed multi-vendor marketplace with dedicated storefronts and transparent onboarding standards.</p><a className="button button-glass" href="mailto:info@mytelth.com?subject=Become%20a%20Telth%20Mart%20seller">Become a Seller</a></div></article>
+        </div>
+      </section>
+
+      <section className="privacy-section section wrap" id="privacy">
+        <SectionTitle eyebrow="Privacy First" title="Your Data. Your Choices." detail="You stay in control of your marketplace experience." />
+        <div className="privacy-grid">{privacyItems.map(([title, detail], i) => <article className="privacy-card" key={title}><span>{String(i + 1).padStart(2, '0')}</span><h3><ShieldCheck size={19} />{title}</h3><p>{detail}</p></article>)}</div>
+      </section>
+
+      <section className="faq-section section" id="faq"><div className="wrap faq-wrap">
+        <SectionTitle eyebrow="Need to Know" title="Frequently Asked Questions" />
+        <div className="faq-list">{questions.map(([question, answer], i) => <article className={`faq-item${openQuestion === i ? ' active' : ''}`} key={question}>
+          <button onClick={() => setOpenQuestion(openQuestion === i ? -1 : i)} aria-expanded={openQuestion === i}>{question}<span>{openQuestion === i ? <X size={17} /> : <span className="plus">+</span>}</span></button>
+          {openQuestion === i && <p>{answer}</p>}
+        </article>)}</div>
+      </div></section>
+    </main>
+
+    <footer className="site-footer"><div className="wrap footer-inner">
+      <a href="#top" className="footer-logo"><img src={logo} alt="Telth Mart" /><img className="footer-logo-color" src={logo} alt="" aria-hidden="true" /></a>
+      <nav className="footer-nav" aria-label="Footer navigation">{links.map(([label, href]) => <a key={label} href={href}>{label}</a>)}</nav>
+      <form className="newsletter" onSubmit={e => { e.preventDefault(); if (email.trim()) setSubscribed(true); }}>
+        <label htmlFor="newsletter-email">{subscribed ? 'Thanks for joining us!' : 'Join our newsletter'}</label>
+        <div><input id="newsletter-email" type="email" placeholder="Your email" value={email} onChange={e => { setEmail(e.target.value); setSubscribed(false); }} required /><button type="submit">Subscribe <ArrowRight size={16} /></button></div>
+      </form>
+      <div className="footer-bottom"><a href="#privacy">Privacy Policy</a><a href="#faq">Frequently Asked Questions</a><span>Copyright © Telth Mart 2026</span></div>
+    </div></footer>
+  </div>;
 }
