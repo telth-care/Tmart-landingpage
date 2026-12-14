@@ -174,3 +174,67 @@
 @media(max-width:760px){.audience-card{height:420px}}
 .mobile-section.section.wrap{width:min(1240px,86%)}
 @media(max-width:760px){.mobile-section.section.wrap{width:calc(100% - 36px)}}
+
+/* Keep the compact tablet range from inheriting the crowded desktop header. */
+@media (min-width:761px) and (max-width:920px){
+  .header-main{min-height:82px;gap:16px}
+  .logo-link{width:220px;max-width:34%;flex:0 1 220px}
+  .header-actions{gap:10px}
+  .header-actions .button-green{min-height:44px;padding-inline:15px;font-size:11px;white-space:nowrap}
+  .header-actions .sign-in{min-width:96px;min-height:44px;padding-inline:16px;font-size:12px}
+  .menu-toggle{display:grid;place-items:center;border:1px solid #e5dcef;border-radius:12px;background:#fff}
+  .main-nav{display:none;position:absolute;top:100%;left:0;right:0;width:100%;padding:12px 4% 22px;background:#fff;box-shadow:0 15px 25px #21065018;flex-direction:column;align-items:stretch;z-index:11}
+  .main-nav.is-open{display:flex}
+  .main-nav a{padding:10px 0;font-size:13px}
+  .department-grid{column-gap:22px;row-gap:36px}
+  .department-card h3{font-size:clamp(15px,2vw,19px)}
+  .family-layout{grid-template-columns:1fr 1fr;gap:28px}
+  .family-copy h3{font-size:clamp(27px,3.6vw,34px)}
+  .family-copy li small{font-size:12px}
+  .audience-card{height:440px;border-radius:42px}
+  .audience-card>div{left:28px;right:24px;bottom:30px}
+  .audience-card .button{padding-inline:18px;font-size:12px}
+}
+
+/* Let the content breathe at very wide sizes without stretching reading widths. */
+@media (min-width:1800px){
+  .wrap,.section.wrap,.hero.wrap,.header-main.wrap,.main-nav.wrap,.footer-inner.wrap{width:min(1660px,88%)}
+  .hero{min-height:620px}
+}
+
+/* Small phones need controls and text to wrap instead of forcing horizontal scroll. */
+@media (max-width:380px){
+  .wrap,.section.wrap{width:calc(100% - 28px)}
+  .logo-link{width:160px}
+  .header-actions .button-green{max-width:132px;min-height:38px;padding:6px 10px;white-space:normal;text-align:center;line-height:1.15;font-size:9px}
+  .header-actions .button-green svg{flex:none;width:14px}
+  .hero{height:440px}
+  .hero h1{font-size:clamp(29px,9vw,35px)}
+  .section-title h2,.dashboard-section h2{font-size:clamp(27px,8vw,32px)}
+  .department-card h3{font-size:15px}
+  .privacy-grid{grid-template-columns:1fr}
+  .privacy-card{min-height:0}
+  .newsletter>div{border-radius:22px;flex-wrap:wrap;padding:5px}
+  .newsletter input{flex-basis:100%;min-height:44px}
+  .newsletter button{width:100%;min-height:42px;border-radius:18px}
+  .footer-bottom{flex-direction:column;gap:12px}
+}
+
+@media (max-width:920px){
+  .site-shell{overflow:hidden}
+  .button{max-width:100%}
+  .mobile-section::after{font-size:clamp(20px,4vw,30px)}
+}
+
+/* Keep the NatLife CTA in the open area above the product artwork on phones. */
+@media (max-width:760px){
+  .logo-link{width:160px;flex:0 1 160px}
+  .header-main{column-gap:12px}
+  .natlife-copy h2{margin:10px 0 8px;line-height:1.02}
+  .natlife-copy p{margin-bottom:8px}
+}
+
+@media (max-width:380px){
+  .logo-link{width:128px;flex-basis:128px}
+  .header-actions .button-green{max-width:112px}
+}
