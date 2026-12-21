@@ -167,6 +167,15 @@
 .newsletter>div{min-height:56px}
 .footer-bottom{gap:18px 34px;font-size:12px}
 @media(max-width:760px){.site-footer{padding:42px 0 28px}.footer-logo{width:210px;margin-bottom:24px}.footer-logo img{height:54px}.footer-nav{gap:14px 20px;margin-bottom:30px}.newsletter{margin-bottom:30px}.newsletter label{font-size:24px;margin-bottom:12px}.newsletter>div{min-height:52px}.footer-bottom{gap:14px 18px}}
+.footer-socials{display:flex;align-items:center;justify-content:center;gap:16px;margin:-8px 0 42px}
+.footer-socials a{width:48px;height:48px;display:grid;place-items:center;border:1px solid #ffffff24;border-radius:13px;background:#ffffff0b;color:#fff;transition:background .2s,transform .2s}
+.footer-socials a:hover{background:#ffffff20;transform:translateY(-2px)}
+.footer-socials a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.footer-socials svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.footer-socials .social-dot{fill:currentColor;stroke:none}
+.footer-socials .social-fill{fill:currentColor;stroke:none}
+.footer-socials .social-cutout{fill:#32104b;stroke:none}
+@media(max-width:760px){.footer-socials{gap:10px;margin:0 0 28px}.footer-socials a{width:42px;height:42px}}
 
 .audience-section{width:min(1660px,92%)}
 .audience-grid{width:min(1320px,100%);margin-inline:auto}

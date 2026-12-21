@@ -191,6 +191,23 @@ export default function App() {
         <label htmlFor="newsletter-email">{subscribed ? 'Thanks for joining us!' : 'Join our newsletter'}</label>
         <div><input id="newsletter-email" type="email" placeholder="Your email" value={email} onChange={e => { setEmail(e.target.value); setSubscribed(false); }} required /><button type="submit">Subscribe <ArrowRight size={16} /></button></div>
       </form>
+      <nav className="footer-socials" aria-label="Telth Mart social media">
+        <a href="https://x.com/telthmart" target="_blank" rel="noreferrer" aria-label="X">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5 19 19.5M19 4.5 5 19.5"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/company/telth/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path className="social-fill" d="M5.2 8.6a2.1 2.1 0 1 0 0-4.2 2.1 2.1 0 0 0 0 4.2ZM3.4 10h3.6v10.6H3.4zM9.2 10h3.45v1.45h.05a3.8 3.8 0 0 1 3.42-1.78c3.66 0 4.34 2.4 4.34 5.52v5.41h-3.6v-4.8c0-1.15-.02-2.62-1.6-2.62-1.6 0-1.84 1.25-1.84 2.54v4.88h-3.6V10Z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/telthmart/" target="_blank" rel="noreferrer" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.25" y="3.25" width="17.5" height="17.5" rx="5.25"/><circle cx="12" cy="12" r="4.1"/><circle className="social-dot" cx="17.8" cy="6.5" r="1"/></svg>
+        </a>
+        <a href="https://www.youtube.com/@TelthMart" target="_blank" rel="noreferrer" aria-label="YouTube">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path className="social-fill" d="M23 7.1a3 3 0 0 0-2.1-2.12C19.05 4.45 12 4.45 12 4.45s-7.05 0-8.9.53A3 3 0 0 0 1 7.1 31 31 0 0 0 .47 12 31 31 0 0 0 1 16.9a3 3 0 0 0 2.1 2.12c1.85.53 8.9.53 8.9.53s7.05 0 8.9-.53A3 3 0 0 0 23 16.9a31 31 0 0 0 .53-4.9A31 31 0 0 0 23 7.1Z"/><path className="social-cutout" d="m9.7 15.4 6.2-3.4-6.2-3.4v6.8Z"/></svg>
+        </a>
+        <a href="https://www.facebook.com/profile.php?id=61596797407932" target="_blank" rel="noreferrer" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path className="social-fill" d="M24 12a12 12 0 1 0-13.88 11.86v-8.39H7.08V12h3.04V9.36c0-3 1.79-4.66 4.52-4.66 1.31 0 2.68.23 2.68.23v2.95h-1.51c-1.49 0-1.95.93-1.95 1.88V12h3.32l-.53 3.47h-2.79v8.39A12 12 0 0 0 24 12Z"/></svg>
+        </a>
+      </nav>
       <div className="footer-bottom"><a href="#privacy">Privacy Policy</a><a href="#faq">Frequently Asked Questions</a><span>Copyright © Telth Mart 2026</span></div>
     </div></footer>
   </div>;
