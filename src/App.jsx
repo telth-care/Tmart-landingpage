@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Check, Leaf, Menu, ShieldCheck, X } from 'lucide-react';
 import './App.css';
 
-import logo from './assets/footer-logo.png';
+import logo from './assets/Group 759.png';
+import footerLogo from './assets/Group 759 transparent.png';
 import careLogo from './assets/telth logo.png';
 import natlifeLogo from './assets/Natlife logo.png';
 import heroImage from './assets/devices.gif';
@@ -11,7 +12,7 @@ import dashboardBackground from './assets/Personalized dashboard.png';
 import familyImage from './assets/one family section image.png';
 import natlifeProducts from './assets/natlife products.gif';
 import natlifeSectionArt from './assets/natlife section.png';
-import mobileImage from './assets/mobile t mart images.png';
+import mobileQrCode from './assets/telthmart.png';
 import shopperImage from './assets/Customer image.png';
 import sellerImage from './assets/Seller image.png';
 import natlifeCategory from './assets/natlife products.gif';
@@ -31,16 +32,18 @@ const links = [
 ];
 
 const departments = [
-  { title: 'Organic & Grocery', image: natlifeCategory },
-  { title: 'Fashion & Lifestyle', image: fashionCategory },
-  { title: 'Electronics & Gadgets', image: electronicsCategory },
-  { title: 'Health & Wellness', image: wellnessCategory },
-  { title: 'ePharmacy', image: pharmacyCategory },
-  { title: 'Home & Living', image: homeCategory },
-  { title: 'Smart Housing', image: smartHomeCategory },
-  { title: 'Personal Care', image: careCategory },
-  { title: 'Family & Kids', image: familyCategory },
+  { title: 'Organic & Grocery', url: 'https://shop.telthmart.com/collections/grocery-food', image: natlifeCategory },
+  { title: 'Fashion & Lifestyle', url: 'https://shop.telthmart.com/collections/womens-fashion', image: fashionCategory },
+  { title: 'Electronics & Gadgets', url: 'https://shop.telthmart.com/collections/technology-accessories', image: electronicsCategory },
+  { title: 'Health & Wellness', handle: 'health-wellness', image: wellnessCategory },
+  { title: 'ePharmacy', handle: 'epharmacy', image: pharmacyCategory },
+  { title: 'Home & Living', handle: 'home-living', image: homeCategory },
+  { title: 'Smart Housing',  url: 'https://shop.telthmart.com/collections/technology-accessories', image: smartHomeCategory },
+  { title: 'Personal Care', url: 'https://shop.telthmart.com/collections/health-beauty', image: careCategory },
+  { title: 'Family & Kids', url: 'https://shop.telthmart.com/collections/kids', image: familyCategory },
 ];
+
+const SHOPIFY_STORE_URL = 'https://shop.telthmart.com';
 
 const privacyItems = [
   ['Opt-in Only', 'Nothing sensitive is connected unless you actively choose it.'],
@@ -114,7 +117,7 @@ export default function App() {
       <section className="departments section wrap" id="departments">
         <SectionTitle eyebrow="Explore the Marketplace" title={<>Everything You Need.<br />All in One Place.</>} detail="Discover everyday essentials across the categories that matter most." />
         <div className="department-grid">
-          {departments.map(({ title, image: imageSrc }, i) => <a className="department-card" href="#picks" key={title} id={i === 0 ? 'picks' : undefined}>
+          {departments.map(({ title, handle, url, image: imageSrc }) => <a className="department-card" href={url || `${SHOPIFY_STORE_URL}/collections/${handle}`} key={title}>
             <img src={imageSrc} alt="" loading="lazy" /><h3>{title}</h3>
           </a>)}
         </div>
@@ -129,7 +132,6 @@ export default function App() {
       </section>
 
       <section className="family-section section wrap" id="family">
-        <SectionTitle eyebrow="A Marketplace for Everyone" title={<>Built for Shoppers,<br />Sellers and Brands.</>} />
         <div className="family-layout">
           <img className="family-image" src={familyImage} alt="A family sharing a meal together" loading="lazy" />
           <div className="family-copy">
@@ -146,9 +148,9 @@ export default function App() {
         </div>
       </section>
 
-      <section className="natlife-section section wrap" id="natlife" style={{ '--natlife-art': `url("${natlifeSectionArt}")` }}>
-        <div className="natlife-leaf-orbit" aria-hidden="true"><Leaf /><Leaf /></div>
-        <div className="natlife-copy"><span className="eyebrow"><Leaf size={16} /> NatLife Organics</span><h2>Verified Organic.<br />Trusted Origins.<br />Better Living.</h2><p>Discover NatLife’s thoughtfully sourced organic products.</p><a href="https://shop.telthmart.com/" className="button button-glass">Explore NatLife Products</a></div>
+      <section className="natlife-section section wrap" id="natlife">
+        <img className="natlife-banner-art" src={natlifeSectionArt} alt="NatLife Organics: Verified Organic, Trusted Origins, Better Living" loading="lazy" />
+        <a className="natlife-banner-link" href="https://shop.telthmart.com/collections/grocery-food" aria-label="Explore NatLife products"></a>
       </section>
 
       <section className="brands-section section wrap" id="brands">
@@ -158,12 +160,11 @@ export default function App() {
 
       <section className="mobile-section section wrap" id="mobile">
         <span className="mobile-stripes" aria-hidden="true" />
-        <div className="mobile-copy"><span className="eyebrow">Made for Every Day</span><h2>Telth Mart in Your<br />Pocket</h2><p>Access the marketplace wherever life takes you.</p></div>
-        <div className="mobile-device-stage"><img className="mobile-image" src={mobileImage} alt="Telth Mart mobile app preview. Coming soon." loading="lazy" /></div>
+        <div className="mobile-copy"><span className="eyebrow">Made for Every Day</span><h2>Scan this QR to<br />enter Telth Mart</h2></div>
+        <div className="mobile-device-stage"><img className="mobile-image mobile-qr-image" src={mobileQrCode} alt="QR code to open the Telth Mart website" loading="lazy" /></div>
       </section>
 
       <section className="audience-section section wrap" id="audience">
-        <SectionTitle eyebrow="A Marketplace for Everyone" title={<>Built for Shoppers,<br />Sellers and Brands.</>} />
         <div className="audience-grid">
           <article className="audience-card"><img src={shopperImage} alt="Shopper browsing Telth Mart" loading="lazy" /><div><span>For Shoppers</span><h3>Life’s essentials,<br />beautifully together.</h3><p>Discover all-category shopping, curated organic options, family-focused lists and optional personalization.</p><a className="button button-glass" href="https://shop.telthmart.com/">Start Shopping</a></div></article>
           <article className="audience-card"><img src={sellerImage} alt="Seller sharing his store" loading="lazy" /><div><span>For Sellers &amp; Manufacturers</span><h3>Your products.<br />A new audience.</h3><p>Bring your brand to the proposed multi-vendor marketplace with dedicated storefronts and transparent onboarding standards.</p><a className="button button-glass" href="mailto:info@mytelth.com?subject=Become%20a%20Telth%20Mart%20seller">Become a Seller</a></div></article>
@@ -185,7 +186,7 @@ export default function App() {
     </main>
 
     <footer className="site-footer"><div className="wrap footer-inner">
-      <a href="#top" className="footer-logo"><img src={logo} alt="Telth Mart" /><img className="footer-logo-color" src={logo} alt="" aria-hidden="true" /></a>
+      <a href="#top" className="footer-logo"><img src={footerLogo} alt="Telth Mart" /></a>
       <nav className="footer-nav" aria-label="Footer navigation">{links.map(([label, href]) => <a key={label} href={href}>{label}</a>)}</nav>
       <form className="newsletter" onSubmit={e => { e.preventDefault(); if (email.trim()) setSubscribed(true); }}>
         <label htmlFor="newsletter-email">{subscribed ? 'Thanks for joining us!' : 'Join our newsletter'}</label>

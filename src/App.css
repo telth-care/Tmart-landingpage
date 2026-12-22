@@ -18,7 +18,7 @@
 .natlife-copy p{margin-bottom:24px}
 .mobile-section{width:min(1210px,92%);padding:0;margin:0 auto;border-radius:78px;overflow:hidden;display:block;background:transparent;min-height:0}
 .mobile-image{width:100%;height:auto;max-height:none;object-fit:contain}
-.footer-logo img{filter:brightness(0) invert(1)}
+.footer-logo img{filter:none}
 @media(max-width:760px){.natlife-section{width:calc(100% - 20px);border-radius:36px;min-height:590px;padding:30px 16px 0}.natlife-art{width:100%;margin-top:auto}.natlife-art img{max-height:230px}.natlife-copy{padding:0 3px}.natlife-copy h2{font-size:38px;margin:16px 0}.natlife-copy p{font-size:16px}.natlife-copy .button{font-size:11px;min-height:46px}.mobile-section{width:calc(100% - 20px);border-radius:36px}.mobile-image{width:100%;height:auto}}
 
 /* Match the design's rounded geometric type and section compositions. */
@@ -55,8 +55,8 @@
 .natlife-copy{padding:0 10px}
 @media(max-width:760px){.natlife-section{aspect-ratio:auto;min-height:590px;padding:38px 16px 0;background-size:auto 100%}.natlife-copy{padding:0 3px}}
 .footer-logo{position:relative}
-.footer-logo img{filter:brightness(0) invert(1)}
-.footer-logo .footer-logo-color{position:absolute;inset:0;filter:none;clip-path:polygon(0 0,18% 0,18% 100%,63% 100%,63% 0,100% 0,100% 100%,0 100%)}
+.footer-logo img{filter:none}
+
 
 .announcement{display:flex;justify-content:flex-start;overflow:hidden;white-space:nowrap;padding:0}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
@@ -247,3 +247,32 @@
   .logo-link{width:128px;flex-basis:128px}
   .header-actions .button-green{max-width:112px}
 }
+
+/* The source artwork is the complete NatLife banner, including its copy and CTA. */
+.natlife-section{position:relative;min-height:0;height:auto;padding:0;display:block;overflow:hidden;border-radius:48px}
+.natlife-section::before,.natlife-section::after{display:none}
+.natlife-banner-art{display:block;width:100%;height:auto;max-width:none}
+.natlife-banner-link{position:absolute;left:50%;top:40%;width:21%;height:7%;transform:translate(-50%,-50%);border-radius:999px}
+.natlife-banner-link:hover{background:transparent}
+.natlife-banner-link:focus-visible{outline:0;filter:brightness(1.12)}
+@media(max-width:760px){.natlife-section{width:calc(100% - 20px);border-radius:36px}.natlife-banner-link{top:40%;width:40%;height:8%}}
+
+/* QR code section uses the supplied site QR artwork. */
+.mobile-section::after{content:none}
+.mobile-qr-image{width:min(100%,480px);max-height:480px;object-fit:contain;background:#fff;border-radius:28px}
+@media(max-width:760px){.mobile-qr-image{width:min(100%,340px);max-height:340px;border-radius:20px}.mobile-copy h2{font-size:clamp(26px,7vw,32px)}}
+
+.main-nav a{font-weight:600}
+
+.mobile-copy{min-height:420px;background:#b88776}
+.mobile-device-stage{display:grid;place-items:center}
+.mobile-qr-image{width:min(100%,420px);max-height:420px}
+.mobile-stripes{background:repeating-linear-gradient(90deg,transparent 0 8px,#ffffff45 8px 11px)}
+@media(max-width:760px){.mobile-copy{min-height:230px}.mobile-qr-image{width:min(100%,300px);max-height:300px}}
+
+.header-actions>.button{min-height:48px;padding-inline:22px;font-size:13px}
+.header-actions>.sign-in{min-width:150px}
+
+.footer-logo{width:min(340px,70vw);padding:10px 18px;margin-bottom:32px;border-radius:14px;background:#fff}
+.footer-logo img{display:block;width:100%;height:auto;max-height:64px;object-fit:contain;filter:none}
+@media(max-width:760px){.footer-logo{width:min(280px,78vw);padding:9px 14px;margin-bottom:24px}.footer-logo img{max-height:52px}}
